@@ -1,7 +1,7 @@
 ---
 title: "Mob AI (Power Type)"
 nav_title: "Mob AI"
-description: "Gives a mob new goals and targets, removes vanilla ones, and controls what it may attack."
+description: "Gives a mob new goals and targets, removes vanilla ones, and controls what it may attack. On a player, the goals take over."
 order: 2
 ---
 
@@ -9,7 +9,7 @@ Changes the behaviour of the mob that has the power. It can add goals such as fo
 
 Type ID: `aea:mob_ai`
 
-The power only works on mobs, not on players. Give it to a mob the same way as any other power, for example with `/power grant`. Everything it changed is put back when the power is removed, or while the power's `condition` does not hold.
+Give it to a mob the same way as any other power, for example with `/power grant`. Everything it changed is put back when the power is removed, or while the power's `condition` does not hold. It works on players too: see [On players](#on-players).
 
 ## Fields
 
@@ -160,6 +160,19 @@ Targets whatever last hurt the mob. Default priority `1`.
 | `alert_others` | Boolean | `false` | Nearby mobs of the same type that have no target join the fight. |
 | `alert_range` | Float | `10.0` | How far away those mobs can be. |
 
+## On players
+
+On a player, the power takes over while it is active. Its goals walk, look, jump, sprint, swim and fight for the player, the same way [mind control](/actions/mind_control) takes a player over, and the player's own movement, attack, use, hotbar, drop and swap-hands keys do nothing. Chat and commands still work. The player gets their controls back when the power is removed or its `condition` stops holding.
+
+- Melee hits are the player's own: they swing the item they are holding, from as far as they can reach.
+- `attack_damage` sets the player's attack damage.
+- Goal conditions and actions, `never_target` and the `bientity_condition` fields use the player as the actor.
+- [Mob Pathing](/powers/mob_pathing) on the same player changes the routes they take.
+- `remove` does nothing, since players have no vanilla goals.
+- `aea:follow` with `"target": "owner"` finds nobody, and `alert_others` on `aea:retaliate` has no effect.
+- While the player is mind controlled, the mind control wins. The power takes over again when it ends.
+- Spectators are left alone.
+
 ## Examples
 
 ```json
@@ -213,3 +226,22 @@ Turns a passive mob into a guard. It stops panicking, hunts zombies within 12 bl
 ```
 
 The mob keeps its vanilla behaviour but never attacks players.
+
+```json
+{
+    "type": "aea:mob_ai",
+    "condition": {
+        "type": "apoli:status_effect",
+        "effect": "minecraft:nausea"
+    },
+    "goals": [
+        {
+            "type": "aea:wander",
+            "interval": 20,
+            "speed": 1.2
+        }
+    ]
+}
+```
+
+Given to a player: while they have nausea, they stagger around on their own and can't steer.

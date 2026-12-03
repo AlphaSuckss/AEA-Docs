@@ -9,7 +9,7 @@ Changes how the mob that has the power finds its way. It can plan routes up tall
 
 Type ID: `aea:mob_pathing`
 
-The power only works on mobs. If a mob has several active `aea:mob_pathing` powers, the first one is used.
+The power works on mobs, and on players while an [`aea:mob_ai`](/powers/mob_ai#on-players) power is moving them. If a mob has several active `aea:mob_pathing` powers, the first one is used.
 
 > [!NOTE]
 > This power changes the routes a mob plans. It does not change what the mob can physically do. A mob with `"jump_height": 3` will plan a route up a 3 block ledge, but it still needs a way to get up there, such as a jump boost.

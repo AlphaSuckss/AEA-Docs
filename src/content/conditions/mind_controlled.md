@@ -11,6 +11,8 @@ Type ID: `aea:mind_controlled`
 
 This type has no fields.
 
+A player taken over by an [`aea:mob_ai`](/powers/mob_ai#on-players) power is not mind controlled, so this condition does not pass for them.
+
 ## Examples
 
 ```json

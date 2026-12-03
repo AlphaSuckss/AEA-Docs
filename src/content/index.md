@@ -26,7 +26,7 @@ AEA started as an Origins addon for Fabric 1.20.1. This version carries its own 
 - **Handles Fabric-only data.** Fabric load conditions and Fabric's old common tags are converted for NeoForge.
 - **Adds its own power types.** These are documented on this site:
     - [GUI](/powers/gui): custom screens with buttons, sliders, item slots and crafting.
-    - [Mob AI](/powers/mob_ai) and [Mob Pathing](/powers/mob_pathing): new behaviours and pathfinding rules for mobs.
+    - [Mob AI](/powers/mob_ai) and [Mob Pathing](/powers/mob_pathing): new behaviours and pathfinding rules for mobs. Given to a player, Mob AI [takes them over](/powers/mob_ai#on-players) and its goals walk and fight for them.
     - [Velocity Immunity](/powers/velocity_immunity): protection from `add_velocity` actions.
     - [Hitbox Part](/powers/hitbox_part): extra hit boxes for models that are larger than the player.
     - [See Invisible](/powers/see_invisible): see invisible entities, at a chosen opacity.

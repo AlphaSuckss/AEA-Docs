@@ -21,6 +21,8 @@ A controlled player who dies stays controlled after they respawn. A controlled p
 
 When control ends, the player is put back in their body, in the game mode they had. This also happens on their next login if the server stopped or they disconnected mid-control.
 
+A player can also be taken over by an [`aea:mob_ai`](/powers/mob_ai#on-players) power, with no one controlling them. Mind control wins while both apply, and the power takes over again when control ends.
+
 Type ID: `aea:mind_control`
 
 ## Fields
