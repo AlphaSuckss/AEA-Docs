@@ -28,6 +28,21 @@ The power works on mobs, and on players while an [`aea:mob_ai`](/powers/mob_ai#o
 | `penalties` | Object | `{}` | Replaces the mob's cost for [node types](#node-types). Each key is a node type and each value is a number. |
 | `repath_interval` | Integer | `0` | Recalculates the mob's current path every this many ticks. `0` turns it off. |
 
+### On players
+
+Players driven by [`aea:mob_ai`](/powers/mob_ai#on-players) plan their routes differently from mobs, and these fields are only used for them. `drop_height`, `walkable`, `blocked` and `avoid` work on players too. The other fields above are for mobs.
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `allow_break` | Boolean | `false` | Routes may go through blocks, which the player breaks on the way. |
+| `allow_place` | Boolean | `false` | Routes may need blocks placed: bridging over gaps and pillaring up. |
+| `allow_parkour` | Boolean | `true` | Routes may jump over gaps. |
+| `allow_sprint` | Boolean | `true` | The player sprints, and sprint-jumps wider gaps. Never while hungry. |
+| `throwaway` | Array of Item IDs | `["minecraft:dirt", "minecraft:cobblestone", "minecraft:netherrack", "minecraft:cobbled_deepslate", "minecraft:stone"]` | The blocks the player places when building. |
+| `never_break` | [Block Condition](https://0vergrown.github.io/Handbook/docs/datapack/block-conditions) | _optional_ | Blocks the player never breaks for a route. |
+
+Blocks with block entities (chests, furnaces and the like) are never broken for a route, and neither are blocks that would take the player more than 10 seconds. Without `drop_height` a player drops at most 3 blocks, or up to 64 into water.
+
 ### Avoid rules
 
 | Field | Type | Default | Description |
@@ -77,3 +92,17 @@ The mob plans routes up 3 block ledges and down 12 block drops, keeps steering w
 ```
 
 The mob never enters water, walks next to fire without hesitating, and goes around soul sand unless the detour is long.
+
+```json
+{
+    "type": "aea:mob_pathing",
+    "allow_break": true,
+    "allow_place": true,
+    "never_break": {
+        "type": "apoli:in_tag",
+        "tag": "minecraft:logs"
+    }
+}
+```
+
+On a player moved by `aea:mob_ai`: routes can dig through blocks and build across gaps and up walls, but never break logs.

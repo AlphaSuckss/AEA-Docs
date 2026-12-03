@@ -135,6 +135,24 @@ A goal built from conditions and actions. Default priority `3`.
 | `duration` | Integer | `0` | The goal stops after this many ticks. `0` means no limit. |
 | `cooldown` | Integer | `0` | Ticks the goal waits after stopping before it can start again. |
 
+### `aea:target_action`
+
+Runs actions when the mob's current target is a certain distance away, then waits out a cooldown. Use one per ability, for example a ranged attack from far away and a close-range one up close. Default priority `2`. The goal does not pick a target itself, so add a [target goal](#target-goals) as well.
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `min_distance` | Float | `0.0` | The target has to be at least this many blocks away. |
+| `max_distance` | Float | `16.0` | The target has to be at most this many blocks away. |
+| `must_see` | Boolean | `true` | The mob needs a line of sight to the target. |
+| `bientity_condition` | [Bi-entity Condition](https://0vergrown.github.io/Handbook/docs/datapack/bientity-conditions) | _optional_ | Checked before the actions run. The actor is the mob and the target is its target. |
+| `entity_action` | [Entity Action](https://0vergrown.github.io/Handbook/docs/datapack/entity-actions) | _optional_ | Runs on the mob. |
+| `bientity_action` | [Bi-entity Action](https://0vergrown.github.io/Handbook/docs/datapack/bientity-actions) | _optional_ | Runs with the mob as the actor and its target as the target. |
+| `cooldown` | Integer | `20` | Ticks before the goal can run again. |
+| `controls` | Array of Strings | `[]` | What the goal takes over while it runs, as for `aea:custom`. With `look`, the mob faces the target. |
+| `duration` | Integer | `0` | Ticks the goal keeps its `controls` after the actions run, for example to stand still and face the target while casting. |
+
+Distance is measured between the mob's and the target's feet. Two of these goals can run on the same tick, so give them ranges that don't overlap if only one should fire.
+
 ## Target goals
 
 Target goals go in `targets` and share the `priority` and `condition` fields described under [Goals](#goals).
@@ -160,6 +178,80 @@ Targets whatever last hurt the mob. Default priority `1`.
 | `alert_others` | Boolean | `false` | Nearby mobs of the same type that have no target join the fight. |
 | `alert_range` | Float | `10.0` | How far away those mobs can be. |
 
+## Player goals
+
+These goals go in `goals` like the others, but only do something on players. On a mob they are skipped. They use the player's own hands: blocks take as long to break as they would for the player, with the best tool in their inventory, and placed blocks come out of their inventory. Each also takes a `speed` field, which players ignore, since they walk and sprint at their own pace.
+
+### `aea:goto`
+
+Travels to a position. Default priority `4`.
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `x` | Float | | Where to go. |
+| `y` | Float | | |
+| `z` | Float | | |
+| `range` | Float | `1.0` | How close counts as there, in blocks across. |
+
+If there is no way there, the goal waits 5 seconds and looks again.
+
+### `aea:mine`
+
+Finds blocks nearby, mines them and picks up what drops. Default priority `5`.
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `blocks` | String or Array of Strings | `[]` | Block IDs and `#tags` to mine. |
+| `block_condition` | [Block Condition](https://0vergrown.github.io/Handbook/docs/datapack/block-conditions) | _optional_ | Only blocks that pass this are mined. Without `blocks`, any block that passes it is. |
+| `search_range` | Integer | `32` | How far to look, in blocks. At most `64`. |
+| `amount` | Integer | `0` | Stops after mining this many. `0` means no limit. |
+| `collect` | Boolean | `true` | Picks up the drops after each block. |
+
+The goal needs `blocks` or `block_condition`, or it does nothing. Blocks with no open side are skipped unless [Mob Pathing](/powers/mob_pathing) has `allow_break`, which lets the player dig to them. A block it can't get to is left alone for 30 seconds.
+
+### `aea:collect`
+
+Walks over items lying nearby to pick them up. Default priority `4`.
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `item_condition` | [Item Condition](https://0vergrown.github.io/Handbook/docs/datapack/item-conditions) | _optional_ | Only items that pass this are picked up. |
+| `range` | Float | `16.0` | How far to look. At most `64`. |
+
+Items the player has no room for are ignored.
+
+### `aea:farm`
+
+Harvests grown crops, replants them, plants empty farmland, and picks up the harvest. Default priority `5`.
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `range` | Integer | `16` | How far to look. At most `64`. |
+| `replant` | Boolean | `true` | Replants what it harvests, from the seeds the player picked up or carries. |
+| `collect` | Boolean | `true` | Picks up the harvest. |
+
+It handles wheat, carrots, potatoes, beetroots and other crops, nether wart, sugar cane (leaving the bottom block), and pumpkins and melons growing off a stem. Empty farmland and soul sand get planted when the player has seeds for them.
+
+### `aea:explore`
+
+Keeps travelling toward chunks the player hasn't been in, preferring to keep going the way they were heading. Default priority `7`.
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `distance` | Integer | `64` | How far ahead each leg goes, in blocks. At least `16`, at most `256`. |
+
+### `aea:tunnel`
+
+Digs a straight tunnel the way the player faces when the goal starts. Default priority `5`.
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `length` | Integer | `32` | How long, in blocks. |
+| `width` | Integer | `1` | How wide, from `1` to `5`. |
+| `height` | Integer | `2` | How tall, from `2` to `5`. |
+
+The tunnel stops at liquids and blocks the player can't break. Holes in the floor are filled with the `throwaway` blocks of [Mob Pathing](/powers/mob_pathing) when it has `allow_place`; otherwise the tunnel stops there. It is dug once: the goal doesn't start again after it finishes.
+
 ## On players
 
 On a player, the power takes over while it is active. Its goals walk, look, jump, sprint, swim and fight for the player, the same way [mind control](/actions/mind_control) takes a player over, and the player's own movement, attack, use, hotbar, drop and swap-hands keys do nothing. Chat and commands still work. The player gets their controls back when the power is removed or its `condition` stops holding.
@@ -168,6 +260,8 @@ On a player, the power takes over while it is active. Its goals walk, look, jump
 - `attack_damage` sets the player's attack damage.
 - Goal conditions and actions, `never_target` and the `bientity_condition` fields use the player as the actor.
 - [Mob Pathing](/powers/mob_pathing) on the same player changes the routes they take.
+- Players move like players: they jump gaps (sprinting for the wider ones), climb ladders and vines, swim, open doors and gates, and drop down ledges. With [Mob Pathing](/powers/mob_pathing) they can also dig through blocks and build bridges and pillars.
+- The player's own game steers and turns the camera along the route, so the movement is smooth.
 - `remove` does nothing, since players have no vanilla goals.
 - `aea:follow` with `"target": "owner"` finds nobody, and `alert_others` on `aea:retaliate` has no effect.
 - While the player is mind controlled, the mind control wins. The power takes over again when it ends.
@@ -245,3 +339,44 @@ The mob keeps its vanilla behaviour but never attacks players.
 ```
 
 Given to a player: while they have nausea, they stagger around on their own and can't steer.
+
+```json
+{
+    "type": "aea:mob_ai",
+    "goals": [
+        {
+            "type": "aea:melee_attack"
+        },
+        {
+            "type": "aea:target_action",
+            "max_distance": 2,
+            "cooldown": 60,
+            "bientity_action": {
+                "type": "apoli:damage",
+                "amount": 12,
+                "damage_type": "minecraft:player_attack"
+            }
+        },
+        {
+            "type": "aea:target_action",
+            "min_distance": 2,
+            "max_distance": 10,
+            "cooldown": 100,
+            "controls": ["look"],
+            "duration": 10,
+            "bientity_action": {
+                "type": "apoli:damage",
+                "amount": 6,
+                "damage_type": "minecraft:magic"
+            }
+        }
+    ],
+    "targets": [
+        {
+            "type": "aea:retaliate"
+        }
+    ]
+}
+```
+
+Fights back when hurt. Up close it hits for 12 every 3 seconds, and from 2 to 10 blocks away it stops to face the target and hits it from range every 5 seconds. Swap the actions for your own abilities.
