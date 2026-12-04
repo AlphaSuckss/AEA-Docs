@@ -93,6 +93,7 @@ Chases the mob's current target and hits it. Default priority `2`. The goal does
 | --- | --- | --- | --- |
 | `speed` | Float | `1.0` | Speed multiplier while chasing. |
 | `pause_when_idle` | Boolean | `false` | When `true`, the mob keeps the attack going after its path to the target runs out, instead of giving up. |
+| `attack_cooldown` | Integer | `0` | Ticks between hits. `0` keeps the usual timing: a mob hits once a second, and a player hits as soon as their weapon is fully charged. |
 
 ### `aea:follow`
 
