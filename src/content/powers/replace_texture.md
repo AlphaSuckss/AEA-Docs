@@ -19,6 +19,7 @@ Type ID: `aea:replace_texture`
 | `rules` | Array of Objects | _optional_ | Swaps that only apply when their condition passes. See [Rules](#rules). |
 | `seen_by` | String | `"holder"` | `"holder"`: only the power holder sees the swaps. `"everyone"`: every player sees them on the holder's own body and on the items the holder holds or wears. |
 | `priority` | Integer | `0` | When two of these powers swap the same texture, the one with the higher priority wins. |
+| `overlay` | Boolean | `false` | Draws the new block and item textures on top of the old ones instead of in their place. See [Overlays](#overlays). |
 
 At least one of `textures` and `rules` has to be set.
 
@@ -48,6 +49,24 @@ For an item or block key, the value can also be an object that gives each of the
 
 Textures used on blocks and items have to be in the `block` or `item` folder of `textures`, since those are the folders the game puts in the block atlas.
 
+Some textures are stitched into an atlas of their own, and a replacement has to come from the same folder:
+
+| Textures | Folder |
+| --- | --- |
+| Chests | `entity/chest` |
+| Signs and hanging signs | `entity/signs` |
+| Beds | `entity/bed` |
+| Shulker boxes | `entity/shulker` |
+| Banner and shield patterns | `entity/banner`, `entity/shield` |
+| Decorated pots | `entity/decorated_pot` |
+| Paintings | `painting` |
+| Particles | `particle` |
+| GUI sprites, such as hearts and hunger | `gui/sprites` |
+| Effect icons | `mob_effect` |
+| Map icons | `map/decorations` |
+
+For example, `"entity/chest/normal": "minecraft:entity/chest/christmas"` works, but a chest can't use a texture from `block`.
+
 ## Rules
 
 | Field | Type | Default | Description |
@@ -65,10 +84,17 @@ Item and bi-entity conditions are checked every frame. Block conditions are chec
 
 A solid block given a texture with clear pixels, such as a plank given the diamond sword texture, is see-through where the texture is clear. The blocks behind it still show. It is still a full block to walk into, and it still blocks light.
 
+## Overlays
+
+With `"overlay": true`, the original texture is kept and the new one is drawn over it, so only the new texture's clear pixels let the original show. A mostly clear texture of moss or cracks, swapped onto `"block/.*"`, puts it on every block. The overlay is not tinted, so it keeps its own colors on grass and leaves.
+
+Overlays only work on blocks and items. Textures that are drawn once, such as entity skins, chests, particles and the fire on burning mobs, keep their original look.
+
 ## Notes
 
 - Textures that are drawn on their own, such as the sun, the moon, the end sky and entity skins, can only be swapped with a texture key or a pattern.
-- Swaps without a condition apply to those textures too. Swaps with a condition only apply to blocks, items and entities, since a condition needs something to check.
+- Swaps without a condition apply to those textures too. Swaps with a condition only apply to blocks, items, entities and block entities such as chests, since a condition needs something to check. A `block_condition` checks a block entity's block, and an `item_condition` checks an item with its own renderer, such as a trident or a shield.
+- Entity Texture Features gives some mobs a random texture with its own name. A swap of `entity/zombie/zombie` only changes the zombies that use the normal texture.
 - If a new texture does not exist, the original is kept and a warning is logged once.
 - Up to 64 swaps can be active on one entity at a time.
 
@@ -141,3 +167,15 @@ Diamond swords with Sharpness look cursed, logs below y 0 look charred, and zomb
 ```
 
 Oak planks show a diamond sword, with the blocks behind them showing through.
+
+```json
+{
+    "type": "aea:replace_texture",
+    "overlay": true,
+    "textures": {
+        "block/.*": "mypack:block/rot"
+    }
+}
+```
+
+Every block has the rot texture drawn over it.
