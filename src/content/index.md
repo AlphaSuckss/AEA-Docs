@@ -32,11 +32,13 @@ AEA started as an Origins addon for Fabric 1.20.1. This version carries its own 
     - [See Invisible](/powers/see_invisible): see invisible entities, at a chosen opacity.
     - [Milk Immunity](/powers/milk_immunity): keep status effects when drinking milk.
     - [Prevent Spawn Point](/powers/prevent_spawn_point): stop beds, anchors and commands from setting the spawn point.
+    - [String Resource](/powers/string_resource): store text, such as a nickname, on an entity.
 - **Adds mind control.** A player can take over a mob or another player, at any distance and in any dimension. See [Mind Control](/actions/mind_control).
 - **Works with guns and spells.** With [TaCZ](/tacz/overview) installed, powers can change gun stats, block gun use and react to shots. With [Spell Engine](/spell_engine/overview), powers can give, cast, block and change spells.
 - **Sends redstone signals.** [`aea:redstone_pulse`](/actions/redstone_pulse) powers any block for a moment, vanilla or modded, without placing anything.
 - **Lets packs add gamerules.** Server owners switch pack features on or off with `/gamerule`, such as whether an origin's explosions break blocks. See [Data pack gamerules](/features/gamerules).
 - **Extends Apoli types.** `apoli:effect_immunity` and `apoli:status_effect` take an [`effect_type`](/features/effect_type).
+- **Stores and builds text.** [String resources](/powers/string_resource) keep text on an entity, and [string expressions](/features/string_expressions) fill names, items, stored text and more into commands, messages, labels, tooltips, power names and GUIs with `${...}`.
 - **Shows origins in a grid.** The choose-origin screen lists every origin at once. See [Origin grid](/features/origin_grid).
 - **Carries assets in data packs.** Textures, models, sounds and the rest of a resource pack can ship inside the data pack and are sent to players, so they install nothing. See [Data pack textures](/features/data_pack_textures) and [Data pack assets](/features/data_pack_assets).
 
