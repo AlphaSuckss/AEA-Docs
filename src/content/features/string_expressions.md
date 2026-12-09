@@ -23,16 +23,54 @@ If an expression has a mistake, such as an unknown variable, the text is shown a
 
 ## Where it works
 
-- [`aea:string_resource`](/powers/string_resource), [`aea:set_string_resource`](/actions/set_string_resource) and the [`aea:string`](/conditions/string) condition.
-- `apoli:execute_command` (entity, bi-entity and block). `${...}` is filled in before Apoli's own `%a`, `%t` and `$(...)`.
+Text players see:
+
 - `apoli:text` and `apoli:print` actions.
 - `apoli:radial_menu` entry tooltips.
 - `apoli:modify_label_render` labels.
 - `apoli:tooltip` item tooltips.
 - Power `name` and `description`, in the origin screen and the skill tree.
-- `apoli:gui` titles, texts, tooltips and text box `start_text`. GUI texts update while the GUI is open.
+- Origin `name` and `description`, and layer `name`, in the Origins screens.
+- `apoli:gui` titles, texts, tooltips, text box `start_text` and `hint`. GUI texts update while the GUI is open.
+- Screen titles of `apoli:inventory`, `apoli:furnace`, `apoli:brewing_stand` and the `apoli:open_station` action.
+- `message` of `apoli:prevent_sleep`, `apoli:prevent_spawn_point` and Spell Engine's `prevent_spell_cast`.
+- Keybind names.
 
-Most places fill in text for the entity that runs the action or has the power. A power's name and description, and item tooltips, are filled in on the viewing player's game for that player, so `nbt(...)` and `storage(...)` are empty there.
+Commands and selectors:
+
+- `apoli:execute_command` (entity, bi-entity and block). `${...}` is filled in before Apoli's own `%a`, `%t` and `$(...)`.
+- `command_at_hit` and `command_along_ray` of `apoli:raycast`.
+- `command` of the `apoli:command` entity and block conditions.
+- `selector` of `apoli:selector_action`, `apoli:modify_camera` and `apoli:gui` entity views. A GUI view's selector is filled in when the GUI opens.
+
+Names and ids:
+
+- [`aea:string_resource`](/powers/string_resource), [`aea:set_string_resource`](/actions/set_string_resource) and the [`aea:string`](/conditions/string) condition.
+- `objective` and `name` of the `apoli:scoreboard` condition.
+- `id` of `apoli:save_location`, `apoli:teleport_to_location` and the `apoli:has_location` condition, for a waypoint per player or per name.
+- `player_name` of `apoli:disguise_as`.
+- `command_tags` of the `apoli:has_command_tag` condition.
+- `text` of the `apoli:text_box` condition.
+- `criteria` and `criterion` of `apoli:advancement`.
+- `name` of the `apoli:name` damage condition.
+- `arguments` of `apoli:run_function`. See below.
+
+Most places fill in text for the entity that runs the action or has the power. A damage condition uses the entity being hurt. Power, origin and layer names, keybind names and item tooltips are filled in on the viewing player's game for that player, so `nbt(...)` and `storage(...)` are empty there.
+
+### Function arguments
+
+An `apoli:run_function` argument that holds `${...}` is filled in each time the function runs, so any field of any action inside an `apoli:function` can take a value built from text. No extra field is needed. An argument that is one `${...}` giving a number, such as `"${mana * 2}"`, is passed as a number. Anything else is passed as text. This works with `use_expressions` too: arguments with `${...}` are filled in as text, and the others are still read as number expressions.
+
+```json
+{
+    "type": "apoli:run_function",
+    "function": "example:announce",
+    "arguments": {
+        "who": "${upper(name)}",
+        "amount": "${example:mana / 10}"
+    }
+}
+```
 
 ## Values
 
@@ -63,7 +101,7 @@ Most places fill in text for the entity that runs the action or has the power. A
 
 In a bi-entity action, add `actor_` or `target_` in front of a variable or resource for that entity: `${target_name}`, `${actor_example:nickname}`.
 
-With Origins installed, `origin('origins:origin')` gives the entity's origin id in that layer and `origin_name('origins:origin')` gives its name.
+With Origins installed, `origin('origins:origin')` gives the entity's origin id in that layer and `origin_name('origins:origin')` gives its name, with any `${...}` in the name filled in for the entity.
 
 ### Functions
 
