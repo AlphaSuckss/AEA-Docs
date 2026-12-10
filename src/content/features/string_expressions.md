@@ -31,6 +31,7 @@ Text players see:
 - `apoli:tooltip` item tooltips.
 - Power `name` and `description`, in the origin screen and the skill tree.
 - Origin `name` and `description`, and layer `name`, in the Origins screens.
+- Badge tooltips (`origins:tooltip` and `origins:keybind` text) in the origin screen.
 - `apoli:gui` titles, texts, tooltips, text box `start_text` and `hint`. GUI texts update while the GUI is open.
 - Screen titles of `apoli:inventory`, `apoli:furnace`, `apoli:brewing_stand` and the `apoli:open_station` action.
 - `message` of `apoli:prevent_sleep`, `apoli:prevent_spawn_point` and Spell Engine's `prevent_spell_cast`.
@@ -96,7 +97,7 @@ An `apoli:run_function` argument that holds `${...}` is filled in each time the 
 | `biome` | The biome the entity stands in. |
 | `powers` | The entity's powers, as ids joined by `, `. Sub powers of `apoli:multiple` powers are left out. |
 | `all_powers` | Like `powers`, with sub powers too. |
-| `power_names` | The names of the entity's powers, joined by `, `, in each player's own language. Sub powers and `hidden` powers are left out. |
+| `power_names` | The names of the entity's powers, joined by `, `, in each player's own language. Sub powers, `hidden` powers and powers with no name (no `name` and no translation) are left out. |
 | `mainhand_item`, `offhand_item` | The held item's id, such as `minecraft:diamond_sword`. Empty when the hand is empty. |
 | `mainhand_name`, `offhand_name` | The held item's name, including names from an anvil. |
 | `message` | The chat message, inside `apoli:action_on_sending_message`. Empty elsewhere. |

@@ -60,3 +60,20 @@ Keeps the last word of each chat message the player sends.
 ```
 
 Stores what the player typed in the `name_box` text box of the `example:rename` `apoli:gui` power, for example from a button's action.
+
+## Bi-entity actions
+
+To store something about another entity, put this action in `apoli:actor_action` or `apoli:target_action` and add `target_` or `actor_` in front of the variable.
+
+```json
+{
+    "type": "apoli:actor_action",
+    "action": {
+        "type": "aea:set_string_resource",
+        "resource": "example:last_target",
+        "value": "${target_uuid}"
+    }
+}
+```
+
+Stores the target's UUID on the actor, for example from `apoli:action_on_hit`. Use `apoli:target_action` with `${actor_uuid}` to store the actor's UUID on the target instead.
