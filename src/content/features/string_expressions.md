@@ -94,7 +94,9 @@ An `apoli:run_function` argument that holds `${...}` is filled in each time the 
 | `type` | The entity type, such as `minecraft:player`. |
 | `dimension` | The dimension, such as `minecraft:overworld`. |
 | `biome` | The biome the entity stands in. |
-| `powers` | Every power the entity has, as ids joined by `, `. |
+| `powers` | The entity's powers, as ids joined by `, `. Sub powers of `apoli:multiple` powers are left out. |
+| `all_powers` | Like `powers`, with sub powers too. |
+| `power_names` | The names of the entity's powers, joined by `, `, in each player's own language. Sub powers and `hidden` powers are left out. |
 | `mainhand_item`, `offhand_item` | The held item's id, such as `minecraft:diamond_sword`. Empty when the hand is empty. |
 | `mainhand_name`, `offhand_name` | The held item's name, including names from an anvil. |
 | `message` | The chat message, inside `apoli:action_on_sending_message`. Empty elsewhere. |
@@ -112,6 +114,7 @@ Positions count from 0. A negative position counts from the end.
 | `upper(s)`, `lower(s)`, `trim(s)`, `reverse(s)` | The text changed. |
 | `length(s)` | The number of characters. |
 | `substring(s, start, end)` | Part of the text. `end` is optional. |
+| `break(s, n, separator)` | The `n`th item of a list, with spaces around it trimmed. `separator` is optional and defaults to `,`. `break(powers, 3)` is the third power and `-1` is the last item. Out of range gives empty text. |
 | `replace(s, regex, with)` | Every match of a [regex](https://regexr.com) replaced. `$1` in `with` is a group. |
 | `replace_text(s, find, with)` | Every copy of `find` replaced, with no regex. |
 | `filter(s, regex)` | Only the parts that match, joined. `filter(name, '[a-z]')` keeps lower-case letters. |
