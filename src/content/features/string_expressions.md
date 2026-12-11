@@ -106,6 +106,8 @@ In a bi-entity action, add `actor_` or `target_` in front of a variable or resou
 
 With Origins installed, `origin('origins:origin')` gives the entity's origin id in that layer and `origin_name('origins:origin')` gives its name, with any `${...}` in the name filled in for the entity.
 
+`screen_power_names` is made for badges and descriptions in the origin screen. While the screen is open it gives the names of the powers of the origin on screen, in the origin's order, so the list is right before the player picks it. Anywhere else it is the same as `power_names`.
+
 ### Functions
 
 Positions count from 0. A negative position counts from the end.
