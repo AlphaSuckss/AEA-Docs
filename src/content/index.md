@@ -39,6 +39,7 @@ AEA started as an Origins addon for Fabric 1.20.1. This version carries its own 
 - **Sends redstone signals.** [`aea:redstone_pulse`](/actions/redstone_pulse) powers any block for a moment, vanilla or modded, without placing anything.
 - **Lets packs add gamerules.** Server owners switch pack features on or off with `/gamerule`, such as whether an origin's explosions break blocks. See [Data pack gamerules](/features/gamerules).
 - **Blocks recipes in Crafters.** Packs can keep chosen recipes out of the Crafter block while players still craft them. See [Crafter blocklist](/features/crafter_blocklist).
+- **Hides recipes players can't use.** Recipe viewers only show a power's recipes to players who have it. Packs can hide other crafting recipes the same way. See [Recipe visibility](/features/recipe_visibility).
 - **Forecasts the weather.** Expressions can read the [current and next weather](/features/weather_variables) and the time until it changes.
 - **Extends Apoli types.** `apoli:effect_immunity` and `apoli:status_effect` take an [`effect_type`](/features/effect_type).
 - **Stores and builds text.** [String resources](/powers/string_resource) keep text on an entity, and [string expressions](/features/string_expressions) fill names, items, stored text and more into commands, messages, labels, tooltips, power names and GUIs with `${...}`.
